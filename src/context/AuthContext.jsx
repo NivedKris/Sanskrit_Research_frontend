@@ -3,13 +3,13 @@ import React, { createContext, useContext, useEffect, useMemo, useState } from "
 const AuthContext = createContext(null);
 
 const firebaseConfig = {
-  apiKey: "AIzaSyDx2qLuLRXmEVLDCOVZRUhj0_mFs1SDv4g",
-  authDomain: "community-app-bd35e.firebaseapp.com",
-  projectId: "community-app-bd35e",
-  storageBucket: "community-app-bd35e.firebasestorage.app",
-  messagingSenderId: "686669544548",
-  appId: "1:686669544548:web:b8162ac9ebd12478b77371",
-  measurementId: "G-B0F2SK957N"
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+  appId: import.meta.env.VITE_FIREBASE_APP_ID,
+  measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID
 };
 
 function ensureFirebase() {
