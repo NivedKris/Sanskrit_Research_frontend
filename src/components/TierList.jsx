@@ -18,7 +18,8 @@ export default function TierList({
   onCommentsChange,
   onJumpTo,
   expandedId,
-  onToggle
+  onToggle,
+  commentsVersion
 }) {
   return (
     <section className={styles.screen}>
@@ -40,6 +41,7 @@ export default function TierList({
               onJumpTo(topic.id);
             }}
             onCommentsChange={onCommentsChange}
+            commentsVersion={commentsVersion}
           />
         ))}
       </div>

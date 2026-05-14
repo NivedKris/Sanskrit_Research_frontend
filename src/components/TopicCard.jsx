@@ -1,6 +1,6 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import CommentsSection from "./CommentsSection.jsx";
-import { getCommentCount } from "../utils/storage.js";
+import { fetchCommentCount } from "../utils/api.js";
 import styles from "./TopicCard.module.css";
 
 const tierColors = {
@@ -16,9 +16,29 @@ export default function TopicCard({
   expanded,
   onToggle,
   onJumpToComments,
-  onCommentsChange
+  onCommentsChange,
+  commentsVersion
 }) {
-  const commentCount = getCommentCount(topic.id);
+  const [commentCount, setCommentCount] = useState(0);
+
+  useEffect(() => {
+    let mounted = true;
+    fetchCommentCount(topic.id)
+      .then((count) => {
+        if (mounted) {
+          setCommentCount(count);
+        }
+      })
+      .catch(() => {
+        if (mounted) {
+          setCommentCount(0);
+        }
+      });
+
+    return () => {
+      mounted = false;
+    };
+  }, [topic.id, commentsVersion]);
 
   return (
     <article

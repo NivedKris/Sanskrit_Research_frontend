@@ -1,7 +1,12 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { useAuth } from "../context/AuthContext.jsx";
 import { formatTimestamp } from "../utils/date.js";
-import { getComments, saveComments } from "../utils/storage.js";
+import {
+  createComment,
+  deleteComment,
+  fetchComments,
+  updateComment
+} from "../utils/api.js";
 import UserAvatar from "./UserAvatar.jsx";
 import styles from "./CommentsSection.module.css";
 
@@ -11,46 +16,79 @@ export default function CommentsSection({ topicId, onCommentsChange }) {
   const [text, setText] = useState("");
   const [editingId, setEditingId] = useState(null);
   const [editingText, setEditingText] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
   const isSignedIn = useMemo(() => Boolean(user), [user]);
 
   useEffect(() => {
-    setComments(getComments(topicId));
-  }, [topicId]);
+    let mounted = true;
+    setLoading(true);
+    setError("");
+    fetchComments(topicId)
+      .then((data) => {
+        if (mounted) {
+          setComments(data);
+        }
+      })
+      .catch(() => {
+        if (mounted) {
+          setError("Unable to load comments.");
+        }
+      })
+      .finally(() => {
+        if (mounted) {
+          setLoading(false);
+        }
+      });
 
-  const persist = (nextComments) => {
-    saveComments(topicId, nextComments);
-    setComments(nextComments);
-    onCommentsChange();
-  };
+    return () => {
+      mounted = false;
+    };
+  }, [topicId]);
 
   const handlePost = () => {
     if (!text.trim() || !user) {
       return;
     }
 
-    const next = [
-      {
-        uid: user.uid,
-        name: user.displayName || user.email,
-        photoURL: user.photoURL,
-        text: text.trim(),
-        timestamp: new Date().toISOString()
-      },
-      ...comments
-    ];
-
-    persist(next);
-    setText("");
+    (async () => {
+      try {
+        const token = await user.getIdToken();
+        const payload = {
+          name: user.displayName || user.email,
+          photoURL: user.photoURL || "",
+          text: text.trim(),
+          timestamp: new Date().toISOString()
+        };
+        const created = await createComment(topicId, payload, token);
+        setComments((prev) => [created, ...prev]);
+        setText("");
+        onCommentsChange();
+      } catch (err) {
+        setError("Unable to post comment.");
+      }
+    })();
   };
 
-  const handleDelete = (timestamp) => {
-    const next = comments.filter((comment) => comment.timestamp !== timestamp);
-    persist(next);
+  const handleDelete = (commentId) => {
+    if (!user) {
+      return;
+    }
+    (async () => {
+      try {
+        const token = await user.getIdToken();
+        await deleteComment(commentId, token);
+        setComments((prev) => prev.filter((comment) => comment._id !== commentId));
+        onCommentsChange();
+      } catch (err) {
+        setError("Unable to delete comment.");
+      }
+    })();
   };
 
   const handleEditStart = (comment) => {
-    setEditingId(comment.timestamp);
+    setEditingId(comment._id);
     setEditingText(comment.text);
   };
 
@@ -58,16 +96,24 @@ export default function CommentsSection({ topicId, onCommentsChange }) {
     if (!editingText.trim()) {
       return;
     }
+    if (!user) {
+      return;
+    }
 
-    const next = comments.map((comment) =>
-      comment.timestamp === editingId
-        ? { ...comment, text: editingText.trim() }
-        : comment
-    );
-
-    persist(next);
-    setEditingId(null);
-    setEditingText("");
+    (async () => {
+      try {
+        const token = await user.getIdToken();
+        const updated = await updateComment(editingId, { text: editingText.trim() }, token);
+        setComments((prev) =>
+          prev.map((comment) => (comment._id === editingId ? updated : comment))
+        );
+        setEditingId(null);
+        setEditingText("");
+        onCommentsChange();
+      } catch (err) {
+        setError("Unable to update comment.");
+      }
+    })();
   };
 
   return (
@@ -83,11 +129,13 @@ export default function CommentsSection({ topicId, onCommentsChange }) {
       ) : (
         <>
           <div className={styles.commentList}>
-            {comments.length === 0 && (
+            {loading && <p className={styles.empty}>Loading comments...</p>}
+            {error && <p className={styles.empty}>{error}</p>}
+            {!loading && !error && comments.length === 0 && (
               <p className={styles.empty}>No comments yet. Start the discussion.</p>
             )}
             {comments.map((comment) => (
-              <div key={comment.timestamp} className={styles.commentCard}>
+              <div key={comment._id || comment.timestamp} className={styles.commentCard}>
                 <UserAvatar
                   name={comment.name || "Scholar"}
                   photoURL={comment.photoURL}
@@ -102,13 +150,13 @@ export default function CommentsSection({ topicId, onCommentsChange }) {
                         <button type="button" onClick={() => handleEditStart(comment)}>
                           Edit
                         </button>
-                        <button type="button" onClick={() => handleDelete(comment.timestamp)}>
+                        <button type="button" onClick={() => handleDelete(comment._id)}>
                           Delete
                         </button>
                       </div>
                     )}
                   </div>
-                  {editingId === comment.timestamp ? (
+                  {editingId === comment._id ? (
                     <div className={styles.editBox}>
                       <textarea
                         value={editingText}

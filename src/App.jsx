@@ -87,6 +87,7 @@ function PortalPage() {
             expandedId={expandedId}
             onToggle={handleToggle}
             onCommentsChange={refreshComments}
+            commentsVersion={commentsVersion}
           />
         )}
       </div>
