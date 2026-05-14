@@ -1,0 +1,18 @@
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.divider span {
+  flex: 1;
+  height: 1px;
+  background: #d4c9b0;
+}
+
+.divider svg {
+  fill: #d4a5a5;
+  stroke: #c8922a;
+  stroke-width: 0.6px;
+}

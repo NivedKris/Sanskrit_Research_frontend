@@ -1,0 +1,123 @@
+.section h3 {
+  font-family: "Playfair Display", serif;
+  font-size: 18px;
+  color: #4a3b2a;
+  margin-bottom: 12px;
+}
+
+.signInPrompt {
+  border: 1px solid #d4c9b0;
+  padding: 14px;
+  background: #faf6ee;
+  border-radius: 10px;
+}
+
+.signInPrompt p {
+  margin: 0 0 10px;
+  font-size: 13px;
+  color: #5f5142;
+}
+
+.signInPrompt button {
+  border: 1px solid #d4c9b0;
+  background: #fff;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.commentList {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.empty {
+  font-size: 13px;
+  color: #6b5b48;
+}
+
+.commentCard {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background: #faf6ee;
+  border: 1px solid #e2dacb;
+  padding: 12px;
+  border-radius: 10px;
+}
+
+
+.commentBody {
+  flex: 1;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  font-size: 12px;
+  color: #6b5b48;
+}
+
+.meta strong {
+  color: #4a3b2a;
+  font-weight: 600;
+}
+
+.actions {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+}
+
+.actions button {
+  border: none;
+  background: transparent;
+  font-size: 12px;
+  color: #8a6a5a;
+  cursor: pointer;
+}
+
+.commentBody p {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: #4f4336;
+}
+
+.editor {
+  display: grid;
+  gap: 10px;
+}
+
+.editor textarea,
+.editBox textarea {
+  width: 100%;
+  min-height: 90px;
+  background: #faf6ee;
+  border: 1px solid #d4c9b0;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 13px;
+  resize: vertical;
+}
+
+.editor button,
+.editBox button {
+  justify-self: flex-start;
+  background: #c8922a;
+  color: #fff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.editBox {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+}

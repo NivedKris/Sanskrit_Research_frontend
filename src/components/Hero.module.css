@@ -1,0 +1,75 @@
+.hero {
+  padding: 70px 16px 40px;
+  background-color: #f5f0e8;
+  position: relative;
+}
+
+.inner {
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.title {
+  font-family: "Playfair Display", serif;
+  font-size: 52px;
+  font-weight: 600;
+  color: #4a3b2a;
+  line-height: 1.1;
+  margin: 0 0 10px;
+}
+
+.subtitle {
+  display: block;
+  font-style: italic;
+  color: #c8922a;
+  font-weight: 500;
+  margin-top: 6px;
+}
+
+.lede {
+  font-size: 15px;
+  color: #6b5b48;
+  margin-bottom: 18px;
+}
+
+.pills {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.pills span {
+  border: 1px solid #d4c9b0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  color: #5a4b3a;
+  background: #faf6ee;
+}
+
+.copy {
+  font-size: 15px;
+  color: #5f5142;
+  max-width: 780px;
+  line-height: 1.6;
+}
+
+.watermark {
+  position: absolute;
+  right: 0;
+  top: -10px;
+  width: 200px;
+  height: 200px;
+  opacity: 0.12;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cpath d='M120 210 C90 190 80 150 84 110 C110 130 120 160 120 210 Z' fill='%23d4a5a5' stroke='%23c8922a' stroke-width='2'/%3E%3Cpath d='M120 210 C150 190 160 150 156 110 C130 130 120 160 120 210 Z' fill='%23d4a5a5' stroke='%23c8922a' stroke-width='2'/%3E%3Cpath d='M120 210 C70 190 50 150 52 100 C88 116 110 140 120 210 Z' fill='%23d4a5a5' stroke='%23c8922a' stroke-width='2'/%3E%3Cpath d='M120 210 C170 190 190 150 188 100 C152 116 130 140 120 210 Z' fill='%23d4a5a5' stroke='%23c8922a' stroke-width='2'/%3E%3Ccircle cx='120' cy='200' r='12' fill='%23c8922a'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+@media (max-width: 720px) {
+  .title {
+    font-size: 40px;
+  }
+}

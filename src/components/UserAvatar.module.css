@@ -1,0 +1,19 @@
+.avatar,
+.fallback {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #d4c9b0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #faf6ee;
+  color: #6b5b48;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.avatar {
+  object-fit: cover;
+}

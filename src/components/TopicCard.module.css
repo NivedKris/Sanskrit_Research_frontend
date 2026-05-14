@@ -1,0 +1,223 @@
+.card {
+  background: #fff;
+  border-left: 4px solid #c8922a;
+  padding: 18px 20px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  position: relative;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+.headerRow {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  gap: 12px;
+  align-items: center;
+}
+
+.badge {
+  font-family: "Courier New", monospace;
+  color: #c8922a;
+  font-size: 14px;
+}
+
+.title {
+  font-family: "Playfair Display", serif;
+  font-size: 20px;
+  color: #3f3123;
+}
+
+.difficulty {
+  font-size: 12px;
+  border: 1px solid #d4c9b0;
+  border-radius: 999px;
+  padding: 4px 10px;
+  background: #faf6ee;
+  color: #6b5b48;
+}
+
+.expand {
+  border: none;
+  background: transparent;
+  color: #7b6a54;
+  cursor: pointer;
+  font-size: 12px;
+  padding-right: 28px;
+}
+
+.summary {
+  margin: 10px 0 12px;
+  color: #5f5142;
+  font-size: 14px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.tags span {
+  border: 1px solid #e0d6c5;
+  border-radius: 999px;
+  padding: 4px 8px;
+  background: #faf6ee;
+  color: #6b5b48;
+}
+
+.expanded {
+  margin-top: 16px;
+  border-top: 1px solid #e2dacb;
+  padding-top: 16px;
+  animation: expandIn 0.35s ease;
+}
+
+@keyframes expandIn {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 24px;
+}
+
+.leftCol h4,
+.rightCol h4 {
+  font-family: "Playfair Display", serif;
+  font-size: 16px;
+  margin-bottom: 6px;
+  color: #4a3b2a;
+}
+
+.leftCol p,
+.rightCol p,
+.rightCol li {
+  font-size: 13px;
+  color: #5f5142;
+  line-height: 1.6;
+}
+
+.leftCol ol {
+  padding-left: 18px;
+  margin: 8px 0;
+}
+
+.rightCol ul {
+  padding-left: 18px;
+  margin: 8px 0;
+}
+
+.difficultyBar {
+  width: 100%;
+  height: 6px;
+  background: #efe6d6;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.difficultyFill {
+  height: 100%;
+  background: #c8922a;
+}
+
+.stats {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.stats div {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #6b5b48;
+}
+
+.stats strong {
+  color: #3f3123;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chips a {
+  border: 1px solid #d4c9b0;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  background: #faf6ee;
+  color: #5a4b3a;
+}
+
+.techStack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.techStack span {
+  font-family: "Courier New", monospace;
+  font-size: 11px;
+  border: 1px solid #d4c9b0;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #faf6ee;
+  color: #5a4b3a;
+}
+
+.commentsBlock {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid #e2dacb;
+}
+
+.commentBadge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  border: 1px solid #d4c9b0;
+  background: #faf6ee;
+  border-radius: 999px;
+  font-size: 11px;
+  padding: 4px 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.commentIcon {
+  font-size: 12px;
+}
+
+@media (max-width: 900px) {
+  .columns {
+    grid-template-columns: 1fr;
+  }
+
+  .headerRow {
+    grid-template-columns: 1fr;
+  }
+
+  .difficulty {
+    justify-self: flex-start;
+  }
+}

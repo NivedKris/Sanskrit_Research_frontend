@@ -1,0 +1,108 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid #e2dacb;
+  background: #f5f0e8;
+  position: sticky;
+  top: 0;
+  z-index: 900;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "Playfair Display", serif;
+}
+
+.om {
+  color: #c8922a;
+  font-size: 18px;
+  animation: omGlow 3.5s ease-in-out infinite;
+}
+
+.title {
+  color: #4a3b2a;
+  font-size: 15px;
+}
+
+.actions {
+  position: relative;
+}
+
+.avatarButton {
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+.menu {
+  position: absolute;
+  right: 0;
+  top: 44px;
+  background: #fff;
+  border: 1px solid #d4c9b0;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+  padding: 10px 12px;
+  min-width: 180px;
+  z-index: 10;
+  animation: floatIn 0.3s ease;
+}
+
+@keyframes omGlow {
+  0%,
+  100% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes floatIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.menuText {
+  font-size: 12px;
+  color: #6b5b48;
+  margin-bottom: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.menuText strong {
+  color: #4b3c2b;
+  font-weight: 600;
+}
+
+.menuLink,
+.signOut {
+  display: block;
+  width: 100%;
+  border: 1px solid #d4c9b0;
+  background: #faf6ee;
+  color: #5a4b3a;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  text-align: center;
+  text-decoration: none;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+
+.signOut {
+  margin-bottom: 0;
+}

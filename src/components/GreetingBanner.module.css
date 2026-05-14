@@ -1,0 +1,39 @@
+.banner {
+  background: #faf6ee;
+  border-bottom: 1px solid #e2dacb;
+  padding: 10px 16px;
+}
+
+.inner {
+  max-width: 540px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.om {
+  font-family: "Playfair Display", serif;
+  font-size: 22px;
+  color: #c8922a;
+}
+
+.greeting {
+  font-family: "Playfair Display", serif;
+  font-size: 16px;
+  color: #4a3b2a;
+  margin: 0 0 4px;
+}
+
+.subtext {
+  font-size: 13px;
+  color: #6b5b48;
+  margin: 0;
+}
+
+@media (max-width: 720px) {
+  .inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
